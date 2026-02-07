@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Valentine ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Soft Background Particles -->
+  <div id="particles"></div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" src="media/bg-music.mp3" loop></audio>
+
+  <!-- Floating Hearts -->
+  <div class="hearts"></div>
+
+  <!-- Landing Page -->
+  <div class="landing-page">
+    <h1>For My Valentine ❤️</h1>
+
+    <p class="subtitle">
+      This is not just a card,<br>
+      it’s everything I feel for you
+    </p>
+
+    <button class="like-btn" onclick="startAndGo()">
+      ❤️ Like
+    </button>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    /* Background music start on user action */
+    const bgMusic = document.getElementById("bgMusic");
+    let musicStarted = false;
+
+    function startAndGo() {
+      if (!musicStarted) {
+        bgMusic.volume = 0;
+        bgMusic.play().catch(() => {});
+        musicStarted = true;
+
+        let vol = 0;
+        const fade = setInterval(() => {
+          vol += 0.02;
+          if (vol >= 0.4) {
+            bgMusic.volume = 0.4;
+            clearInterval(fade);
+          } else {
+            bgMusic.volume = vol;
+          }
+        }, 200);
+      }
+
+      // Move to cards page after a short delay
+      setTimeout(() => {
+        window.location.href = "cards.html";
+      }, 400);
+    }
+
+    /* Floating Hearts */
+    const heartsContainer = document.querySelector(".hearts");
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 12 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>

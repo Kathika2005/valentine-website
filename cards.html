@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Valentine ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+<button class="toggle-btn" onclick="togglePhotoStyle()">✨</button>
+
+<!-- Soft Background Particles -->
+<div id="particles"></div>
+
+<!-- Background Music (ONE ONLY) -->
+<audio id="bgMusic" src="media/bg-music.mp3" loop></audio>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<!-- INTRO BUTTON -->
+<!-- INTRO BUTTON (CENTERED) -->
+<div class="intro intro-button" id="introBtn" onclick="enterStory()">
+  <h1>My Valentine ❤️</h1>
+  <p>This is everything I feel for you</p>
+</div>
+
+<!-- STORY / CARDS -->
+<div class="vertical-container " id="story">
+<div class="v-card hidden-card first-card" onclick="openModal('love')">
+  ❤️ <span>My Love</span>
+</div>
+
+  <div class="v-card hidden-card" onclick="openModal('memories')">
+    📸 <span>Memories</span>
+  </div>
+
+  <div class="v-card hidden-card" onclick="openModal('calls')">
+    📞 <span>Calls</span>
+  </div>
+
+  <div class="v-card hidden-card" onclick="openModal('letter')">
+    ✉️ <span>Love Letter</span>
+  </div>
+
+  <div class="ending hidden-card">
+    <h2>End of Our Story 🌙</h2>
+    <p>This is not the end… it’s just the beginning of us.</p>
+  </div>
+
+</div>
+
+
+<!-- MODAL -->
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- FINAL PAGE
+<div class="final hidden-card">
+  <h2>End of Our Story 🌙</h2>
+  <p>
+    This is not the end…  
+    It’s just the beginning of us.
+  </p>
+</div> -->
+
+<!-- MAIN SCRIPT -->
+<script src="script.js"></script>
+</body>
+</html>

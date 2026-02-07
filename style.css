@@ -1,0 +1,419 @@
+/* ===============================
+   🌷 ROSE GOLD VALENTINE THEME
+================================ */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg, #f8c1d1, #e68fa5, #d16c87);
+  color: #4a0f23;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar */
+body {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===============================
+   🌫️ BACKGROUND PARTICLES
+================================ */
+#particles {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 1;
+  }
+}
+
+/* ===============================
+   ❤️ FLOATING HEARTS
+================================ */
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255,255,255,0.8);
+  animation: floatHeart linear infinite;
+}
+
+@keyframes floatHeart {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ===============================
+   🏠 LANDING PAGE
+================================ */
+.landing-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.subtitle {
+  opacity: 0.9;
+  margin: 15px 0;
+}
+
+.like-btn {
+  margin-top: 20px;
+  font-size: 22px;
+  padding: 12px 32px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+}
+
+/* ===============================
+   📖 INTRO TEXT
+================================ */
+.intro {
+  /* text-align: center;
+  margin: 40px 20px 20px;
+  animation: fadeDown 1s ease; */
+  width: 100%;
+  padding: 40px 20px;
+  text-align: center;
+
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   📜 STORY SCROLL
+================================ */
+.vertical-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  max-width: 420px;
+  margin: auto;
+  scroll-snap-type: y mandatory;
+}
+
+/* ===============================
+   💖 STORY CARDS
+================================ */
+.v-card {
+  background: linear-gradient(135deg, #ff758f, #ff4d6d);
+  padding: 25px;
+  border-radius: 20px;
+  font-size: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #fff;
+  box-shadow: 0 10px 25px rgba(255,77,109,0.35);
+  animation: heartPulse 3.5s ease-in-out infinite;
+  scroll-snap-align: start;
+}
+
+.v-card span {
+  font-size: 18px;
+}
+
+@keyframes heartPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* One-by-one reveal */
+.hidden-card {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.show-card {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+}
+
+/* ===============================
+   📸 SILENT MEMORIES SLIDER
+================================ */
+.slider {
+  width: 260px;
+  height: 260px;
+  margin: 20px auto;
+  overflow: hidden;
+  background: transparent;
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+}
+
+.slides img {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 14px;   /* clean soft edge (set 0 if you want sharp) */
+
+  /* Clean look – no smoke, no shadow */
+  filter: none;
+  box-shadow: none;
+
+  /* Keep gentle motion */
+  animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* ===============================
+   🌙 SILENT MEMORY TEXT
+================================ */
+.memory-text {
+  margin-top: 14px;
+  font-size: 15px;
+  text-align: center;
+  color: #7a1f3d;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeUp 1.2s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===============================
+   💌 MODAL
+================================ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: rgba(255,240,245,0.88);
+  backdrop-filter: blur(14px);
+  color: #3a0d1d;
+  padding: 25px;
+  border-radius: 22px;
+  max-width: 90%;
+  max-height: 80%;
+  overflow-y: auto;
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+.close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ===============================
+   🌸 ENDING SECTION
+================================ */
+.ending {
+  margin: 60px 20px;
+  padding: 30px;
+  text-align: center;
+  background: rgba(255,182,193,0.45);
+  border-radius: 25px;
+  color: #3a0d1d;
+  scroll-snap-align: start;
+}
+
+/* ===============================
+   📱 MOBILE
+================================ */
+@media (max-width: 600px) {
+  .v-card {
+    font-size: 20px;
+  }
+  .modal-content {
+    padding: 15px;
+  }
+}
+
+/* 🎚️ Photo Style Toggle Button */
+.toggle-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(8px);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+
+/* 🌙 Dreamy style */
+body.dreamy .slides img {
+  border-radius: 18px;
+  box-shadow: 0 0 35px rgba(255, 255, 255, 0.45);
+  filter: saturate(1.1);
+  transition: all 0.6s ease;
+}
+
+/* 🧼 Clean style */
+body.clean .slides img {
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  transition: all 0.6s ease;
+}
+
+/* 🌸 LIGHT MODE */
+body.light-mode {
+  background: linear-gradient(
+    180deg,
+    #fff5f8,
+    #fbd0db,
+    #f6a5b8
+  );
+  color: #4a0f23;
+  transition: background 0.8s ease, color 0.5s ease;
+}
+
+/* 🌙 DARK MODE */
+body.dark-mode {
+  background: linear-gradient(
+    180deg,
+    #0f0a14,
+    #1a0f24,
+    #24102f
+  );
+  color: #f5d9e2;
+  transition: background 0.8s ease, color 0.5s ease;
+}
+
+/* Cards adapt */
+body.dark-mode .v-card {
+  background: linear-gradient(135deg, #7a1f3d, #3a0d1d);
+  box-shadow: 0 12px 30px rgba(255, 105, 180, 0.25);
+}
+
+body.light-mode .v-card {
+  background: linear-gradient(135deg, #ff758f, #ff4d6d);
+}
+
+/* Modal adapt */
+body.dark-mode .modal-content {
+  background: rgba(30, 15, 30, 0.85);
+  color: #f5d9e2;
+}
+
+body.light-mode .modal-content {
+  background: rgba(255, 240, 245, 0.88);
+  color: #3a0d1d;
+}
+
+/* Intro behaves like button */
+.intro-button {
+  /* cursor: pointer;
+  transition: transform 0.3s ease; */
+   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.intro-button:hover {
+  transform: scale(1.05);
+}
+
+/* Hide utility */
+.hidden {
+  display: none;
+}
+
+/* Intro button must be centered */
+.intro-button {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+body {
+  font-size: clamp(18px, 4.5vw, 22px);
+  line-height: 1.8;
+  letter-spacing: 0.4px;
+}
